@@ -1,17 +1,18 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, Transition } from "framer-motion";
+
 // Reusable animation presets
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 30 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, delay },
+  transition: { duration: 0.6, delay } as Transition, // ✅ Type-safe
 });
 
 const scaleIn = (delay = 0) => ({
   initial: { opacity: 0, scale: 0.7 },
   animate: { opacity: 1, scale: 1 },
-  transition: { duration: 0.7, delay, ease: "easeOut" },
+  transition: { duration: 0.7, delay, ease: "easeOut" as const } as Transition, // ✅ Type-safe
 });
 
 export default function HomeSection() {
@@ -24,7 +25,7 @@ export default function HomeSection() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 0.5 }}
-        transition={{ duration: 1.2 }}
+        transition={{ duration: 1.2 } as Transition}
         className="absolute inset-0 bg-gradient-to-br from-purple-700/30 via-fuchsia-600/20 to-blue-600/30 blur-3xl"
       />
 
@@ -33,19 +34,19 @@ export default function HomeSection() {
         <motion.div
           initial={scaleIn(0).initial}
           animate={scaleIn(0).animate}
-          transition={scaleIn(0).transition} // ✅ TypeScript-safe now
+          transition={scaleIn(0).transition}
           className="mb-6 flex justify-center"
         >
           <motion.div
             initial={{ rotate: -15, opacity: 0 }}
             animate={{ rotate: 0, opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
+            transition={{ duration: 0.7, delay: 0.3 } as Transition}
             className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-3xl bg-gradient-to-br from-purple-500 to-fuchsia-600 flex items-center justify-center shadow-xl shadow-purple-700/30"
           >
             <motion.span
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.6 }}
+              transition={{ delay: 0.5, duration: 0.6 } as Transition}
               className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white"
             >
               NG
@@ -101,7 +102,7 @@ export default function HomeSection() {
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 0.3, y: 0 }}
-          transition={{ duration: 1.4, delay: 1.2 }}
+          transition={{ duration: 1.4, delay: 1.2 } as Transition}
           className="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 sm:w-80 md:w-96 h-24 sm:h-28 md:h-32 bg-purple-700/30 blur-3xl rounded-full"
         />
       </div>
