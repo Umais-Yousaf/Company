@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-
 // Reusable animation presets
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 30 },
@@ -32,7 +31,11 @@ export default function HomeSection() {
       <div className="relative z-10 flex flex-col items-center text-center max-w-xl sm:max-w-3xl">
         {/* Logo Wrapper */}
         <motion.div
-         {...scaleIn(0)} className="mb-6 flex justify-center">
+          initial={scaleIn(0).initial}
+          animate={scaleIn(0).animate}
+          transition={scaleIn(0).transition} // ✅ TypeScript-safe now
+          className="mb-6 flex justify-center"
+        >
           <motion.div
             initial={{ rotate: -15, opacity: 0 }}
             animate={{ rotate: 0, opacity: 1 }}
